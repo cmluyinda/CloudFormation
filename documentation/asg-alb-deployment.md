@@ -21,6 +21,8 @@ The infrastructure was provisioned using a YAML template and the AWS CLI. It dem
 
 ## 2. Architecture Overview
 
+![Martha's Farmhouse Coffee AWS Auto Scaling and Load Balancer Architecture](asg-alb.png)
+
 The deployment included the following infrastructure components:
 
 - A Virtual Private Cloud (VPC).
