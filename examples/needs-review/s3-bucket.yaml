@@ -1,0 +1,9 @@
+#CloudFormationTemplateVersion
+#Description
+
+AWSTemplateFormatVersion: '2026-11-26'
+Description: 'CloudFormation template for s3 Bucket'
+Resources:
+  s3Buckets:
+    Type: 'AWS::S3::Bucket'
+    Properties: 'charlie-s3-bucket-yaml'                    

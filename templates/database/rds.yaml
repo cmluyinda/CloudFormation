@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'Create RDS Instance'
+
+Parameters:
+  DBUsername:
+    Type: String
+    Default: admin
+
+  DBPassword:
+    Type: String
+    NoEcho: true
+    MinLength: 12
+    Description: Enter a database password
+
+Resources:
+  MyDB:
+    Type: AWS::RDS::DBInstance
+    Properties:
+      DBInstanceIdentifier: 'MyNewRDS'
+      MasterUsername: !Ref DBUsername
+      MasterUserPassword: !Ref DBPassword
+      DBInstanceClass: 'db.t4g.micro'
+      Engine: 'mysql'
+      EngineVersion: '8.0.46'
+      AllocatedStorage: '20'
+      BackupRetentionPeriod: 0
+
+      

@@ -1,0 +1,96 @@
+{
+    "AutoScalingGroups": [
+        {
+            "AutoScalingGroupName": "asg-alb-stack-MyAutoScalingGroup-a7Pb0Z2wXagh",
+            "AutoScalingGroupARN": "arn:aws:autoscaling:eu-north-1:103021623806:autoScalingGroup:36822945-5dd0-4252-8375-ca13d1510421:autoScalingGroupName/asg-alb-stack-MyAutoScalingGroup-a7Pb0Z2wXagh",
+            "LaunchTemplate": {
+                "LaunchTemplateId": "lt-0a123006e49d52d27",
+                "LaunchTemplateName": "MyLaunchTemplate_eibvDvAzmPfS",
+                "Version": "1"
+            },
+            "MinSize": 1,
+            "MaxSize": 3,
+            "DesiredCapacity": 1,
+            "DefaultCooldown": 300,
+            "AvailabilityZones": [
+                "eu-north-1b",
+                "eu-north-1a"
+            ],
+            "AvailabilityZoneIds": [
+                "eun1-az2",
+                "eun1-az1"
+            ],
+            "LoadBalancerNames": [],
+            "TargetGroupARNs": [
+                "arn:aws:elasticloadbalancing:eu-north-1:103021623806:targetgroup/MyWebTargetGroup/f8ea57b37840adb7"
+            ],
+            "HealthCheckType": "EC2",
+            "HealthCheckGracePeriod": 0,
+            "Instances": [
+                {
+                    "InstanceId": "i-00547a5432c1bc067",
+                    "InstanceType": "t3.micro",
+                    "AvailabilityZone": "eu-north-1a",
+                    "AvailabilityZoneId": "eun1-az1",
+                    "LifecycleState": "InService",
+                    "HealthStatus": "Healthy",
+                    "LaunchTemplate": {
+                        "LaunchTemplateId": "lt-0a123006e49d52d27",
+                        "LaunchTemplateName": "MyLaunchTemplate_eibvDvAzmPfS",
+                        "Version": "1"
+                    },
+                    "ProtectedFromScaleIn": false
+                }
+            ],
+            "CreatedTime": "2026-12-07T21:46:10.142000+00:00",
+            "SuspendedProcesses": [],
+            "VPCZoneIdentifier": "subnet-0f665a91c07519536,subnet-06a3c804ac0f938ae",
+            "EnabledMetrics": [],
+            "Tags": [
+                {
+                    "ResourceId": "asg-alb-stack-MyAutoScalingGroup-a7Pb0Z2wXagh",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "aws:cloudformation:logical-id",
+                    "Value": "MyAutoScalingGroup",
+                    "PropagateAtLaunch": true
+                },
+                {
+                    "ResourceId": "asg-alb-stack-MyAutoScalingGroup-a7Pb0Z2wXagh",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "aws:cloudformation:stack-id",
+                    "Value": "arn:aws:cloudformation:eu-north-1:103021623806:stack/asg-alb-stack/56dd0c70-f287-11f1-8aba-06ffe402deed",
+                    "PropagateAtLaunch": true
+                },
+                {
+                    "ResourceId": "asg-alb-stack-MyAutoScalingGroup-a7Pb0Z2wXagh",
+                    "ResourceType": "auto-scaling-group",
+                    "Key": "aws:cloudformation:stack-name",
+                    "Value": "asg-alb-stack",
+                    "PropagateAtLaunch": true
+                }
+            ],
+            "TerminationPolicies": [
+                "Default"
+            ],
+            "NewInstancesProtectedFromScaleIn": false,
+            "ServiceLinkedRoleARN": "arn:aws:iam::103021623806:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+            "TrafficSources": [
+                {
+                    "Identifier": "arn:aws:elasticloadbalancing:eu-north-1:103021623806:targetgroup/MyWebTargetGroup/f8ea57b37840adb7",
+                    "Type": "elbv2"
+                }
+            ],
+            "AvailabilityZoneDistribution": {
+                "CapacityDistributionStrategy": "balanced-best-effort"
+            },
+            "CapacityReservationSpecification": {
+                "CapacityReservationPreference": "default"
+            },
+            "InstanceLifecyclePolicy": {
+                "RetentionTriggers": {
+                    "TerminateHookAbandon": "terminate"
+                }
+            }
+        }
+    ]
+}

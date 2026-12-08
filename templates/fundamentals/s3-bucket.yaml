@@ -1,0 +1,8 @@
+#CloudFormationTemplateVersion
+#Description
+
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'CloudFormation template for s3 Bucket'
+Resources:
+  s3Buckets:
+    Type: 'AWS::S3::Bucket'

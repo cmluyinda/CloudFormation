@@ -1,0 +1,70 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: "IAM CloudFormation template with least-privilege permissions"
+
+Parameters:
+  S3BucketName:
+    Type: String
+    Description: Name of the S3 bucket users and EC2 may list
+
+Resources:
+  # IAM users
+  CmluyindaCFMUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: cmluyinda_cfm
+
+  MyIAMUser:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: mycloudformationuser
+
+  # IAM group
+  MyIAMGroup:
+    Type: AWS::IAM::Group
+    Properties:
+      GroupName: LuyindaGroup
+
+  # Add users to the group
+  UserToGroup:
+    Type: AWS::IAM::UserToGroupAddition
+    Properties:
+      GroupName: !Ref MyIAMGroup
+      Users:
+        - !Ref CmluyindaCFMUser
+        - !Ref MyIAMUser
+
+  # EC2 IAM role
+  MyIAMRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ec2.amazonaws.com
+            Action: sts:AssumeRole
+
+  # EC2 instance profile
+  MyInstanceProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles:
+        - !Ref MyIAMRole
+
+  # Limited S3 permissions for the group and EC2 role
+  MyIAMPolicy:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: MyIAMPolicy
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action:
+              - s3:ListBucket
+            Resource: !Sub "arn:${AWS::Partition}:s3:::${S3BucketName}"
+      Groups:
+        - !Ref MyIAMGroup
+      Roles:
+        - !Ref MyIAMRole
